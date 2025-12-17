@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GB Serviços - Segurança e Conservação Patrimonial</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons (Vanilla JS version) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                dark: '#0f172a', // Slate 900
+                primary: '#1e293b', // Slate 800
+                accent: '#94a3b8', // Slate 400 (Gray/Silver)
+                light: '#f8fafc',
+              }
+            },
+            fontFamily: {
+              sans: ['"Open Sans"', 'sans-serif'],
+              heading: ['"Montserrat"', 'sans-serif'],
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body {
+        scroll-behavior: smooth;
+      }
+      /* Custom Animation Utilities if needed */
+      .animate-fade-in-up {
+        animation: fadeInUp 0.8s ease-out forwards;
+      }
+      @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .animate-bounce-slow {
+        animation: bounce 3s infinite;
+      }
+    </style>
+  <link rel="stylesheet" href="/index.css">
+</head>
+  <body class="font-sans text-slate-800 bg-slate-50 min-h-screen flex flex-col">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-transparent py-5">
+      <div class="container mx-auto px-6 flex justify-between items-center">
+        <div class="flex items-center gap-3">
+          <!-- Logo Image - Replace src with your logo path -->
+          <img 
+            id="logo-img"
+            src="./logo.png.png" 
+            alt="GB Serviços" 
+            class="h-12 md:h-16 w-auto object-contain"
+          />
+          <!-- Brand Name & Subtitle -->
+          <div class="flex flex-col justify-center">
+            <span class="text-xl md:text-2xl font-heading font-bold leading-none text-white drop-shadow-md">GB Serviços</span>
+            <span class="text-[0.6rem] md:text-xs tracking-wider uppercase text-slate-200 font-medium drop-shadow-md">Serviços, Segurança e Conservação</span>
+          </div>
+        </div>
+
+        <!-- Desktop Menu -->
+        <div class="hidden md:flex items-center space-x-8">
+          <a href="#hero" class="text-sm font-semibold hover:text-brand-accent transition-colors text-white shadow-sm">INÍCIO</a>
+          <a href="#serviços" class="text-sm font-semibold hover:text-brand-accent transition-colors text-white shadow-sm">SERVIÇOS</a>
+          <a href="#sobre" class="text-sm font-semibold hover:text-brand-accent transition-colors text-white shadow-sm">SOBRE</a>
+          <a href="#contato" class="text-sm font-semibold hover:text-brand-accent transition-colors text-white shadow-sm">CONTATO</a>
+          
+          <a href="#contato" class="bg-brand-accent hover:bg-slate-300 text-brand-dark px-5 py-2 rounded-full font-bold text-sm transition-transform hover:scale-105 shadow-lg">
+            FALE CONOSCO
+          </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" class="md:hidden text-white">
+          <i data-lucide="menu" class="w-7 h-7"></i>
+        </button>
+      </div>
+
+      <!-- Mobile Menu Dropdown -->
+      <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-brand-dark border-t border-slate-700 shadow-xl py-4 flex flex-col items-center space-y-4">
+        <a href="#hero" class="mobile-link text-white text-lg font-medium hover:text-brand-accent">Início</a>
+        <a href="#serviços" class="mobile-link text-white text-lg font-medium hover:text-brand-accent">Serviços</a>
+        <a href="#sobre" class="mobile-link text-white text-lg font-medium hover:text-brand-accent">Sobre</a>
+        <a href="#contato" class="mobile-link text-white text-lg font-medium hover:text-brand-accent">Contato</a>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="hero" class="relative h-screen min-h-[600px] flex items-center justify-center overflow-hidden">
+      <!-- Background Video -->
+      <div class="absolute inset-0 z-0">
+        <video 
+          id="hero-video"
+          autoplay 
+          muted 
+          loop 
+          playsinline
+          poster="https://images.pexels.com/videos/7255101/pictures/preview-0.jpg"
+          class="w-full h-full object-cover"
+        >
+          <source src="7255101-uhd_4096_2160_30fps.mp4" type="video/mp4" />
+          Seu navegador não suporta vídeos.
+        </video>
+        <!-- Gradients -->
+        <div class="absolute inset-0 bg-brand-dark/80"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-brand-dark via-transparent to-brand-dark/60"></div>
+      </div>
+
+      <div class="container mx-auto px-6 z-10 text-white relative mt-16">
+        <div class="max-w-3xl animate-fade-in-up">
+          <div class="inline-block px-3 py-1 mb-4 border border-brand-accent/50 rounded-full bg-brand-accent/10 backdrop-blur-md">
+            <span class="text-brand-accent text-sm font-semibold tracking-wide uppercase">Top of Mind em Pelotas/RS</span>
+          </div>
+          <h1 class="text-4xl md:text-6xl font-heading font-bold mb-6 leading-tight text-shadow-lg">
+            Excelência em <span class="text-brand-accent">Segurança</span> e Conservação Patrimonial
+          </h1>
+          <p class="text-lg md:text-xl text-slate-200 mb-8 font-light max-w-2xl leading-relaxed">
+            Soluções integradas em portaria, zeladoria e higienização. Garantimos tranquilidade e qualidade para sua empresa ou condomínio em todo o Rio Grande do Sul.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4">
+            <a href="#serviços" class="bg-brand-accent text-brand-dark px-8 py-4 rounded-lg font-bold text-lg hover:bg-slate-300 transition-all transform hover:-translate-y-1 shadow-lg shadow-brand-accent/20 flex items-center justify-center gap-2">
+              Conheça Nossos Serviços
+              <i data-lucide="chevron-right" class="w-5 h-5"></i>
+            </a>
+            <a href="#contato" class="bg-transparent border-2 border-white text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-white hover:text-brand-dark transition-all flex items-center justify-center">
+              Solicitar Orçamento
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Stats / Trust Bar -->
+    <section class="bg-white py-12 relative -mt-10 z-20 container mx-auto px-6 shadow-xl rounded-xl">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center divide-y md:divide-y-0 md:divide-x divide-slate-100">
+        <div class="p-4 flex flex-col items-center">
+          <i data-lucide="award" class="w-12 h-12 text-brand-accent mb-3"></i>
+          <h3 class="text-3xl font-bold text-brand-dark mb-1">Top of Mind</h3>
+          <p class="text-slate-500">Reconhecimento pela qualidade em Pelotas/RS</p>
+        </div>
+        <div class="p-4 flex flex-col items-center">
+          <i data-lucide="users" class="w-12 h-12 text-brand-accent mb-3"></i>
+          <h3 class="text-3xl font-bold text-brand-dark mb-1">150+</h3>
+          <p class="text-slate-500">Colaboradores Treinados e Capacitados</p>
+        </div>
+        <div class="p-4 flex flex-col items-center">
+          <i data-lucide="check-circle" class="w-12 h-12 text-brand-accent mb-3"></i>
+          <h3 class="text-3xl font-bold text-brand-dark mb-1">Qualidade</h3>
+          <p class="text-slate-500">Compromisso total com sua satisfação</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="serviços" class="py-20 bg-slate-50">
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl md:text-4xl font-heading font-bold text-brand-dark mb-4">Nossas Soluções</h2>
+          <div class="w-24 h-1 bg-brand-accent mx-auto mb-6"></div>
+          <p class="text-slate-600 max-w-2xl mx-auto text-lg">
+            Atendemos suas necessidades específicas com soluções personalizadas e profissionais rigorosamente selecionados e treinados.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <!-- Service 1 -->
+          <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-shadow group">
+            <div class="h-48 overflow-hidden">
+              <img 
+                src="https://images.unsplash.com/photo-1584438784894-089d6a62b8fa?q=80&w=2070&auto=format&fit=crop" 
+                alt="Segurança e Portaria" 
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              />
+            </div>
+            <div class="p-8">
+              <div class="bg-brand-dark p-3 rounded-lg inline-block -mt-12 mb-4 relative z-10">
+                <i data-lucide="shield" class="w-8 h-8 text-white"></i>
+              </div>
+              <h3 class="text-xl font-bold text-brand-dark mb-3">Segurança e Portaria</h3>
+              <p class="text-slate-600 leading-relaxed">
+                Profissionais treinados para garantir o controle de acesso e o monitoramento, proporcionando tranquilidade para sua empresa, condomínio ou evento.
+              </p>
+            </div>
+          </div>
+
+          <!-- Service 2 -->
+          <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-shadow group">
+            <div class="h-48 overflow-hidden">
+              <img 
+                src="https://images.unsplash.com/photo-1557429287-b2e26467fc2b?q=80&w=1935&auto=format&fit=crop" 
+                alt="Zeladoria e Jardinagem" 
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              />
+            </div>
+            <div class="p-8">
+              <div class="bg-brand-accent p-3 rounded-lg inline-block -mt-12 mb-4 relative z-10">
+                <i data-lucide="leaf" class="w-8 h-8 text-brand-dark"></i>
+              </div>
+              <h3 class="text-xl font-bold text-brand-dark mb-3">Zeladoria e Jardinagem</h3>
+              <p class="text-slate-600 leading-relaxed">
+                Cuidado integral das áreas comuns. Serviços de jardinagem, manutenção preventiva e conservação para manter seu espaço sempre valorizado e seguro.
+              </p>
+            </div>
+          </div>
+
+          <!-- Service 3 -->
+          <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-shadow group">
+            <div class="h-48 overflow-hidden">
+              <img 
+                src="./logo.png.png" 
+                alt="Limpeza e Higienização" 
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              />
+            </div>
+            <div class="p-8">
+              <div class="bg-slate-700 p-3 rounded-lg inline-block -mt-12 mb-4 relative z-10">
+                <i data-lucide="users" class="w-8 h-8 text-white"></i>
+              </div>
+              <h3 class="text-xl font-bold text-brand-dark mb-3">Serviços Personalizados</h3>
+              <p class="text-slate-600 leading-relaxed">
+                Higienização profissional e terceirização sob medida. Analisamos sua necessidade para entregar a equipe certa, com os equipamentos certos.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="sobre" class="py-20 bg-white">
+      <div class="container mx-auto px-6 flex flex-col lg:flex-row items-center gap-16">
+        <div class="lg:w-1/2">
+          <div class="relative">
+            <div class="absolute -top-4 -left-4 w-24 h-24 bg-brand-accent/20 rounded-full z-0"></div>
+            <img 
+              src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?q=80&w=2070&auto=format&fit=crop" 
+              alt="Equipe GB Serviços" 
+              class="rounded-xl shadow-2xl relative z-10 w-full"
+            />
+            <div class="absolute -bottom-6 -right-6 bg-white p-6 shadow-xl rounded-lg z-20 hidden md:block">
+              <p class="font-heading font-bold text-4xl text-brand-accent">10+</p>
+              <p class="text-sm text-slate-500 uppercase tracking-wide">Anos de<br/>Experiência</p>
+            </div>
+          </div>
+        </div>
+        <div class="lg:w-1/2">
+          <span class="text-brand-accent font-bold tracking-wider uppercase text-sm mb-2 block">Quem Somos</span>
+          <h2 class="text-3xl md:text-4xl font-heading font-bold text-brand-dark mb-6">
+            A GB Serviços é referência em <br/>qualidade e confiança.
+          </h2>
+          <p class="text-slate-600 text-lg mb-6 leading-relaxed">
+            Sediada em Pelotas e atendendo todo o Rio Grande do Sul, a GB Serviços consolidou-se no mercado através de um trabalho sério e dedicado.
+          </p>
+          <p class="text-slate-600 text-lg mb-8 leading-relaxed">
+            Nosso compromisso com a excelência nos rendeu novamente o título de empresa <strong>Top of Mind</strong> na região. Entendemos que cada cliente é único, por isso investimos constantemente no treinamento de nossos mais de 150 colaboradores para entregar um serviço que supera expectativas.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-6">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 bg-slate-100 rounded-full flex items-center justify-center text-brand-dark">
+                <i data-lucide="shield" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-brand-dark">Segurança</h4>
+                <p class="text-sm text-slate-500">Protocolos rigorosos</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 bg-slate-100 rounded-full flex items-center justify-center text-brand-dark">
+                <i data-lucide="award" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-brand-dark">Credibilidade</h4>
+                <p class="text-sm text-slate-500">Marca premiada</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA / Contact Section -->
+    <section id="contato" class="bg-brand-dark text-white py-20 relative overflow-hidden">
+      <!-- Decorative elements -->
+      <div class="absolute top-0 right-0 w-96 h-96 bg-brand-accent/5 rounded-full blur-3xl -mr-20 -mt-20"></div>
+      <div class="absolute bottom-0 left-0 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl -ml-20 -mb-20"></div>
+
+      <div class="container mx-auto px-6 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+          <div>
+            <h2 class="text-3xl md:text-4xl font-heading font-bold mb-6">Entre em contato</h2>
+            <p class="text-slate-300 text-lg mb-8">
+              Estamos prontos para atender sua empresa. Solicite um orçamento sem compromisso ou agende uma visita técnica.
+            </p>
+            
+            <div class="flex flex-col md:flex-row gap-8">
+              <div class="space-y-6 flex-1">
+                <div class="flex items-start gap-4">
+                  <div class="bg-white/10 p-3 rounded-lg shrink-0">
+                    <i data-lucide="map-pin" class="text-brand-accent"></i>
+                  </div>
+                  <div>
+                    <h4 class="font-bold text-lg">Endereço</h4>
+                    <p class="text-slate-300">Av. Duque de Caxias 390, Sala 67</p>
+                    <p class="text-slate-400 text-sm">Pelotas - RS</p>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-4">
+                  <div class="bg-white/10 p-3 rounded-lg shrink-0">
+                    <i data-lucide="clock" class="text-brand-accent"></i>
+                  </div>
+                  <div>
+                    <h4 class="font-bold text-lg">Horário de Atendimento</h4>
+                    <p class="text-slate-300">Seg a Sex: 08:30h às 12:00h e 14:00h às 18:00h</p>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-4">
+                  <div class="bg-white/10 p-3 rounded-lg shrink-0">
+                    <i data-lucide="phone" class="text-brand-accent"></i>
+                  </div>
+                  <div>
+                    <h4 class="font-bold text-lg">Telefone & Email</h4>
+                    <p class="text-slate-300 text-xl font-semibold">(53) 3028-3371</p>
+                    <p class="text-brand-accent break-all">gbservicospel@gmail.com</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Map -->
+              <div class="w-full md:w-64 lg:w-48 xl:w-64 aspect-square rounded-xl overflow-hidden shadow-lg border-2 border-white/10 relative shrink-0">
+                <iframe 
+                  class="w-full h-full filter grayscale hover:grayscale-0 transition-all duration-500"
+                  src="https://maps.google.com/maps?q=Av.+Duque+de+Caxias+390,+Pelotas+-+RS&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                  loading="lazy"
+                  title="Localização GB Serviços"
+                ></iframe>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl p-8 text-slate-800 shadow-2xl">
+            <h3 class="text-2xl font-bold mb-6 text-brand-dark">Fale Conosco</h3>
+            <form class="space-y-4" onsubmit="event.preventDefault()">
+              <div>
+                <label class="block text-sm font-semibold mb-1 text-slate-600">Seu Nome</label>
+                <input type="text" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 focus:outline-none focus:border-brand-accent transition-colors" placeholder="Nome completo" />
+              </div>
+              <div>
+                <label class="block text-sm font-semibold mb-1 text-slate-600">Seu E-mail</label>
+                <input type="email" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 focus:outline-none focus:border-brand-accent transition-colors" placeholder="exemplo@email.com" />
+              </div>
+               <div>
+                <label class="block text-sm font-semibold mb-1 text-slate-600">Telefone</label>
+                <input type="tel" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 focus:outline-none focus:border-brand-accent transition-colors" placeholder="(00) 00000-0000" />
+              </div>
+              <div>
+                <label class="block text-sm font-semibold mb-1 text-slate-600">Mensagem</label>
+                <textarea rows="4" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 focus:outline-none focus:border-brand-accent transition-colors" placeholder="Como podemos ajudar?"></textarea>
+              </div>
+              <button class="w-full bg-brand-dark text-white font-bold py-4 rounded-lg hover:bg-slate-800 transition-colors flex items-center justify-center gap-2">
+                Enviar Mensagem
+                <i data-lucide="mail" class="w-4 h-4"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800">
+      <div class="container mx-auto px-6">
+        <div class="flex flex-col md:flex-row justify-between items-center mb-8">
+          <div class="mb-6 md:mb-0">
+             <div class="flex items-center gap-3 mb-2">
+               <img 
+                 src="./logo.png" 
+                 alt="GB Serviços" 
+                 class="h-10 w-auto mix-blend-screen invert grayscale brightness-200 object-contain"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+               />
+               <i data-lucide="shield" class="w-6 h-6 text-brand-accent hidden"></i>
+              <span class="text-2xl font-heading font-bold text-white">GB Serviços</span>
+            </div>
+            <p class="text-sm max-w-xs">Qualidade e profissionalismo em serviços de segurança, portaria e conservação patrimonial.</p>
+          </div>
+          
+          <div class="flex flex-col items-center md:items-end gap-4 mt-6 md:mt-0">
+             <h4 class="text-lg font-bold text-white">Siga-nos</h4>
+             <div class="flex gap-4">
+               <a href="https://www.instagram.com/gb_servicosrs" target="_blank" rel="noopener noreferrer" class="bg-slate-800 p-3 rounded-full hover:bg-brand-accent hover:text-brand-dark transition-all text-white" aria-label="Instagram">
+                 <i data-lucide="instagram" class="w-6 h-6"></i>
+               </a>
+               <a href="https://www.facebook.com/gbservicosrs" target="_blank" rel="noopener noreferrer" class="bg-slate-800 p-3 rounded-full hover:bg-brand-accent hover:text-brand-dark transition-all text-white" aria-label="Facebook">
+                 <i data-lucide="facebook" class="w-6 h-6"></i>
+               </a>
+             </div>
+          </div>
+        </div>
+        
+        <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center text-xs">
+          <p>&copy; 2024 GB Serviços. Todos os direitos reservados.</p>
+          <div class="flex gap-4 mt-4 md:mt-0">
+            <a href="#" class="hover:text-brand-accent transition-colors">Política de Privacidade</a>
+            <a href="#" class="hover:text-brand-accent transition-colors">Termos de Uso</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a 
+      href="https://wa.me/555330283371" 
+      target="_blank" 
+      rel="noopener noreferrer"
+      class="fixed bottom-6 right-6 bg-[#25D366] text-white p-4 rounded-full shadow-2xl hover:scale-110 transition-transform z-50 flex items-center justify-center animate-bounce-slow"
+      aria-label="Fale conosco no WhatsApp"
+    >
+      <svg viewBox="0 0 24 24" class="w-8 h-8 fill-current">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+      </svg>
+    </a>
+
+    <!-- Scripts for Logic -->
+    <script>
+      // Initialize Lucide Icons
+      lucide.createIcons();
+
+      // DOM Elements
+      const navbar = document.getElementById('navbar');
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const heroVideo = document.getElementById('hero-video');
+      const mobileLinks = document.querySelectorAll('.mobile-link');
+
+      // Scroll Event Listener
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+          navbar.classList.add('bg-brand-dark/95', 'backdrop-blur-sm', 'shadow-lg', 'py-3');
+          navbar.classList.remove('bg-transparent', 'py-5');
+        } else {
+          navbar.classList.add('bg-transparent', 'py-5');
+          navbar.classList.remove('bg-brand-dark/95', 'backdrop-blur-sm', 'shadow-lg', 'py-3');
+        }
+      });
+
+      // Mobile Menu Toggle
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+        const icon = mobileMenu.classList.contains('hidden') ? 'menu' : 'x';
+        // Re-render icon
+        mobileMenuBtn.innerHTML = `<i data-lucide="${icon}" class="w-7 h-7"></i>`;
+        lucide.createIcons();
+      });
+
+      // Close mobile menu when clicking a link
+      mobileLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          mobileMenuBtn.innerHTML = `<i data-lucide="menu" class="w-7 h-7"></i>`;
+          lucide.createIcons();
+        });
+      });
+
+      // Force video play on load (safety measure)
+      window.addEventListener('load', () => {
+        if (heroVideo) {
+          heroVideo.play().catch(e => console.log('Autoplay prevented', e));
+        }
+      });
+    </script>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
